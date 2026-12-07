@@ -13,14 +13,14 @@ Highly parallelized LSTM and GRU layers.
 
 ## Usage
 
-### Installation
-
 ```py
 from minrnn import MinLSTM, MinGRU
 
 lstm = MinLSTM(input_size=10, dimension=32)
 gru  = MinGRU(input_size=10, dimension=32)
 ```
+
+### Installation
 
 Use PyPI:
 
