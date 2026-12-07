@@ -10,6 +10,11 @@ class MinGRU(torch.nn.Module):
         self.beta = torch.nn.Linear(input_size, hidden_size)
 
     def forward(self, x: torch.Tensor, h_0: torch.Tensor) -> torch.Tensor:
+        batch_size = x.size(0)
+        if h_0 is None:
+            h_0 = torch.zeros(
+                batch_size, self.alpha.out_features, device=x.device, dtype=x.dtype
+            )
         k = self.alpha(x)
         log_z = -softplus(-k)
         log_coefficients = -softplus(k)
