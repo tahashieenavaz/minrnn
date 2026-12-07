@@ -1,2 +1,2 @@
-from .MinGRU import MinGRU
-from .MinLSTM import MinLSTM
+from .mingru import MinGRU
+from .minlstm import MinLSTM
