@@ -5,6 +5,8 @@ Highly parallelized LSTM and GRU layers.
 <table>
     <tr>
         <td><img src="./art/mingru.png" /></td>
+    </tr>
+    <tr>
         <td><img src="./art/minlstm.png" /></td>
     </tr>
 </table>
