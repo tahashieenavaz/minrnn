@@ -1,4 +1,5 @@
 import torch
+from typing import Optional
 from minrnn.functions import log_g, parallel_scan_log
 from torch.nn.functional import softplus
 
@@ -10,7 +11,14 @@ class MinLSTM(torch.nn.Module):
         self.beta = torch.nn.Linear(input_size, hidden_size)
         self.gamma = torch.nn.Linear(input_size, hidden_size)
 
-    def forward(self, x: torch.Tensor, h_0: torch.Tensor) -> torch.Tensor:
+    def forward(
+        self, x: torch.Tensor, h_0: Optional[torch.Tensor] = None
+    ) -> torch.Tensor:
+        batch_size = x.size(0)
+        if h_0 is None:
+            h_0 = torch.zeros(
+                batch_size, self.alpha.out_features, device=x.device, dtype=x.dtype
+            )
         diff = -softplus(-self.alpha(x)) - (-softplus(-self.beta(x)))
         log_f = -softplus(diff)
         log_i = -softplus(-diff)

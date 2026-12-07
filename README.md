@@ -10,7 +10,7 @@ minrnn
 from minrnn import MinLSTM, MinGRU
 
 lstm = MinLSTM(input_size=10, dimension=32)
-gru = MinGRU(input_size=10, dimension=32)
+gru  = MinGRU(input_size=10, dimension=32)
 ```
 
 Use PyPI:
