@@ -18,7 +18,7 @@ class MinGRU(torch.nn.Module):
         k = self.alpha(x)
         log_z = -softplus(-k)
         log_coefficients = -softplus(k)
-        log_h_0 = log_g(h_0)
+        log_h_0 = log_g(h_0).unsqueeze(1)
         log_tilde_h = log_g(self.beta(x))
         return parallel_scan_log(
             log_coefficients,

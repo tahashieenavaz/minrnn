@@ -22,7 +22,7 @@ class MinLSTM(torch.nn.Module):
         diff = -softplus(-self.alpha(x)) - (-softplus(-self.beta(x)))
         log_f = -softplus(diff)
         log_i = -softplus(-diff)
-        log_h_0 = log_g(h_0)
+        log_h_0 = log_g(h_0).unsqueeze(1)
         log_tilde_h = log_g(self.gamma(x))
         return parallel_scan_log(
             log_f,
